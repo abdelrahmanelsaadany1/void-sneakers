@@ -1,0 +1,91 @@
+<!-- HERO -->
+<section class="products-hero">
+  <div class="products-hero__noise"></div>
+  <div class="products-hero__content">
+    <p class="label-caps" style="color:var(--gold)">SS — 2024</p>
+    <h1 class="products-hero__title">
+      <span class="split-line"><span>The</span></span>
+      <span class="split-line"><span class="italic">Collection</span></span>
+    </h1>
+    <p class="body-large" style="color:rgba(240,236,228,0.5); max-width:400px; margin-top:24px">
+      Six silhouettes. One vision. Crafted in silence.
+    </p>
+  </div>
+  <div class="products-hero__scroll-hint">
+    <div class="products-hero__line"></div>
+    <span class="label-caps">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <div class="filters-bar__inner">
+    <button
+      class="filter-btn"
+      *ngFor="let f of filters"
+      [class.active]="activeFilter === f"
+      (click)="setFilter(f)"
+    >{{ f }}</button>
+    <span class="filters-bar__count label-caps">{{ filtered.length }} pieces</span>
+  </div>
+</div>
+
+<!-- GRID -->
+<section class="products-grid-section">
+  <div class="products-grid container">
+    <article class="product-card" *ngFor="let product of filtered; let i = index">
+      <a [routerLink]="['/products', product.id]" class="product-card__img-wrap">
+        <div class="product-card__img">
+          <img
+            [src]="getActiveImage(product)"
+            [alt]="product.name"
+            [style.transition]="'opacity 0.4s, transform 1s var(--ease-out-expo)'"
+          >
+        </div>
+
+        <div class="product-card__badge" *ngIf="product.category === 'Limited'">
+          <span class="label-caps">Limited</span>
+        </div>
+
+        <div class="product-card__quick">
+          <span class="label-caps">Quick View</span>
+        </div>
+      </a>
+
+      <!-- Color Switcher -->
+      <div class="product-card__colors">
+        <button
+          class="product-card__color-dot"
+          *ngFor="let color of product.colors; let ci = index"
+          [style.background]="color.hex"
+          [class.active]="activeColors[product.id] === ci"
+          (click)="setColor(product.id, ci, $event)"
+          [title]="color.name"
+          data-cursor="hover"
+        ></button>
+      </div>
+
+      <div class="product-card__info">
+        <div class="product-card__meta">
+          <span class="label-caps" style="color:var(--grey-text)">{{ product.category }}</span>
+          <span class="product-card__price">€{{ product.price }}</span>
+        </div>
+        <a [routerLink]="['/products', product.id]" class="product-card__name-link">
+          <h3 class="product-card__name">{{ product.name }}</h3>
+          <p class="product-card__sub">{{ product.subtitle }}</p>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="products-cta">
+  <div class="products-cta__line"></div>
+  <p class="products-cta__text">Custom commissions available for select clients.</p>
+  <a href="mailto:atelier@void.studio" class="btn-outline btn-magnetic">
+    <div class="btn-fill"></div>
+    <span>Contact Atelier</span>
+  </a>
+  <div class="products-cta__line"></div>
+</div>

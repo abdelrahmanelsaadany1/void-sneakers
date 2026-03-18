@@ -1,0 +1,141 @@
+<div *ngIf="product">
+  <!-- BACK NAV -->
+  <div class="detail-back">
+    <a routerLink="/products" class="detail-back__link">
+      <svg width="20" height="8" viewBox="0 0 20 8" fill="none">
+        <path d="M20 4H2M6 1L2 4L6 7" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <span class="label-caps">Collection</span>
+    </a>
+  </div>
+
+  <!-- CINEMATIC HERO -->
+  <section class="detail-hero">
+    <div class="detail-hero__img" #heroImg>
+      <img [src]="selectedColor.image" [alt]="product.name">
+      <div class="detail-hero__overlay"></div>
+    </div>
+
+    <div class="detail-hero__badge">
+      <span class="label-caps" style="color:var(--gold)">{{ product.category }}</span>
+    </div>
+
+    <div class="detail-hero__title-wrap">
+      <h1 class="detail-hero__title">{{ product.name }}</h1>
+      <p class="detail-hero__subtitle italic">{{ product.subtitle }}</p>
+    </div>
+
+    <div class="detail-hero__scroll">
+      <div class="detail-hero__scroll-line"></div>
+      <span class="label-caps">Details</span>
+    </div>
+  </section>
+
+  <!-- DETAIL BODY -->
+  <section class="detail-body">
+    <!-- INFO PANEL -->
+    <div class="detail-info">
+      <div class="detail-info__header">
+        <p class="label-caps" style="color:var(--grey-text)">{{ product.year }}</p>
+        <p class="detail-info__price">€{{ product.price.toLocaleString() }}</p>
+      </div>
+
+      <p class="detail-info__desc body-large">{{ product.description }}</p>
+      <p class="detail-info__long">{{ product.longDescription }}</p>
+
+      <!-- Color Selector -->
+      <div class="detail-info__section">
+        <p class="label-caps" style="color:var(--grey-text); margin-bottom:16px">
+          Color — <span style="color:var(--cream)">{{ selectedColor.name }}</span>
+        </p>
+        <div class="detail-info__colors">
+          <button
+            class="detail-color-btn"
+            *ngFor="let color of product.colors"
+            [style.background]="color.hex"
+            [class.active]="selectedColor.name === color.name"
+            (click)="selectColor(color)"
+            [title]="color.name"
+          ></button>
+        </div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="detail-info__section">
+        <div class="detail-info__size-header">
+          <p class="label-caps" style="color:var(--grey-text)">EU Size</p>
+          <a href="#" class="label-caps" style="color:var(--gold)">Size Guide</a>
+        </div>
+        <div class="detail-info__sizes">
+          <button
+            class="size-btn"
+            *ngFor="let size of product.sizes"
+            [class.active]="selectedSize === size"
+            (click)="selectSize(size)"
+          >{{ size }}</button>
+        </div>
+        <p class="detail-info__size-hint" *ngIf="!selectedSize">
+          Please select a size.
+        </p>
+      </div>
+
+      <!-- Add to Cart -->
+      <button
+        class="detail-add-btn btn-magnetic"
+        #addBtn
+        [class.added]="added"
+        [disabled]="!selectedSize"
+        (click)="addToCart()"
+      >
+        <div class="btn-fill"></div>
+        <span>{{ added ? '✓ Added to Cart' : 'Add to Cart' }}</span>
+      </button>
+
+      <!-- Specs -->
+      <div class="detail-specs">
+        <div class="detail-spec">
+          <span class="label-caps" style="color:var(--grey-text)">Material</span>
+          <span class="detail-spec__val">{{ product.material }}</span>
+        </div>
+        <div class="detail-spec">
+          <span class="label-caps" style="color:var(--grey-text)">Sole</span>
+          <span class="detail-spec__val">{{ product.sole }}</span>
+        </div>
+        <div class="detail-spec">
+          <span class="label-caps" style="color:var(--grey-text)">Category</span>
+          <span class="detail-spec__val">{{ product.category }}</span>
+        </div>
+        <div class="detail-spec">
+          <span class="label-caps" style="color:var(--grey-text)">Year</span>
+          <span class="detail-spec__val">{{ product.year }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="related section">
+    <div class="container">
+      <div class="related__header">
+        <p class="label-caps" style="color:var(--gold)">Continue</p>
+        <h2 class="display-medium" style="margin-top:8px">You Might Also Consider</h2>
+      </div>
+      <div class="related__grid">
+        <article class="related-card" *ngFor="let p of relatedProducts">
+          <a [routerLink]="['/products', p.id]" class="related-card__img product-card-img">
+            <img [src]="p.colors[0].image" [alt]="p.name">
+          </a>
+          <div class="related-card__info">
+            <div class="related-card__meta">
+              <span class="label-caps" style="color:var(--grey-text)">{{ p.category }}</span>
+              <span style="font-family:var(--font-display); color:var(--gold)">€{{ p.price }}</span>
+            </div>
+            <a [routerLink]="['/products', p.id]">
+              <h3 class="related-card__name">{{ p.name }}</h3>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>

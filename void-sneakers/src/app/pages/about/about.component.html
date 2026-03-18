@@ -1,0 +1,98 @@
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero__bg">
+    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1600&q=85" alt="">
+    <div class="about-hero__overlay"></div>
+  </div>
+  <div class="about-hero__content">
+    <p class="label-caps" style="color:var(--gold)">Est. 2019 — Antwerp</p>
+    <h1 class="about-hero__title">
+      <span class="split-line"><span>The</span></span>
+      <span class="split-line"><span>Story</span></span>
+      <span class="split-line"><span class="italic" style="color:var(--gold)">of Void</span></span>
+    </h1>
+  </div>
+  <div class="about-hero__quote">
+    <p class="about-hero__quote-text">
+      "Perfection is achieved not when there is nothing more to add,<br>
+      but when there is nothing left to take away."
+    </p>
+    <p class="label-caps" style="color:var(--grey-text); margin-top:12px">
+      — Antoine de Saint-Exupéry
+    </p>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="chapters">
+  <div class="chapter" *ngFor="let ch of chapters; let i = index" [class.chapter--reverse]="i % 2 !== 0">
+    <div class="chapter__img">
+      <img [src]="ch.img" [alt]="ch.title">
+      <div class="chapter__img-overlay"></div>
+    </div>
+    <div class="chapter__content">
+      <div class="chapter__num label-caps" style="color:var(--gold)">{{ ch.num }}</div>
+      <div class="chapter__year label-caps" style="color:var(--grey-text)">{{ ch.year }}</div>
+      <h2 class="chapter__title">{{ ch.title }}</h2>
+      <div class="gold-line"></div>
+      <p class="chapter__body">{{ ch.body }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values section">
+  <div class="container">
+    <div class="values__header">
+      <p class="label-caps" style="color:var(--gold)">Core Values</p>
+      <h2 class="display-medium" style="margin-top:12px">What We Believe</h2>
+    </div>
+    <div class="values__grid">
+      <div class="value-item">
+        <div class="value-item__num label-caps">01</div>
+        <h3 class="value-item__title">Reduction</h3>
+        <p class="value-item__body">Everything that exists in a VOID piece exists because it must. Not because it can.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-item__num label-caps">02</div>
+        <h3 class="value-item__title">Patience</h3>
+        <p class="value-item__body">We do not release on trends. We release when we are ready. Anticipation is part of the product.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-item__num label-caps">03</div>
+        <h3 class="value-item__title">Material Truth</h3>
+        <p class="value-item__body">Materials are not hidden behind finishes. The leather looks like leather. The rubber looks like rubber.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-item__num label-caps">04</div>
+        <h3 class="value-item__title">Silence</h3>
+        <p class="value-item__body">No logo on the tongue. No branding on the sole. Those who know, know.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATELIER -->
+<section class="atelier">
+  <div class="atelier__img">
+<img
+  src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1600&q=85"
+  alt="VOID Collection"
+  referrerpolicy="no-referrer"
+>    <div class="atelier__overlay"></div>
+  </div>
+  <div class="atelier__content">
+    <p class="label-caps" style="color:var(--gold)">The Atelier</p>
+    <h2 class="display-medium" style="margin-top:12px; max-width:500px">
+      One space.<br>One purpose.<br><em>Infinite patience.</em>
+    </h2>
+    <div class="gold-line"></div>
+    <p class="body-large" style="color:rgba(240,236,228,0.6); max-width:500px">
+      Our atelier in Antwerp occupies 200 square meters. No tours. No content days. Just work.
+    </p>
+    <a routerLink="/products" class="btn-primary btn-magnetic" style="margin-top:48px">
+      <div class="btn-fill"></div>
+      <span>Explore the Collection</span>
+    </a>
+  </div>
+</section>

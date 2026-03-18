@@ -1,0 +1,91 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &__noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  &__content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__brand {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--cream);
+    display: flex;
+    gap: 0.1em;
+    overflow: hidden;
+
+    span {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+  }
+
+  &__counter {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-top: 20px;
+  }
+
+  &__bar-wrap {
+    width: 200px;
+    height: 1px;
+    background: rgba(240, 236, 228, 0.1);
+    margin: 12px auto 0;
+    overflow: hidden;
+  }
+
+  &__bar {
+    height: 100%;
+    background: var(--gold);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  &__tagline {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-top: 16px;
+  }
+
+  &__panels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: var(--black);
+    z-index: 3;
+
+    &--top { top: 0; }
+    &--bottom { bottom: 0; }
+  }
+}

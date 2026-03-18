@@ -1,0 +1,304 @@
+// ============================================================
+// VOID — Global Styles
+// ============================================================
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+// ─── CSS Variables ───────────────────────────────────────────
+:root {
+  --black:       #080808;
+  --cream:       #f0ece4;
+  --gold:        #c9a96e;
+  --gold-light:  #e2c898;
+  --grey:        #1a1a1a;
+  --grey-mid:    #2e2e2e;
+  --grey-text:   #6b6b6b;
+  --white:       #ffffff;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:    cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-elastic:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --nav-height: 80px;
+}
+
+// ─── Reset ───────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.menu-open {
+    overflow: hidden;
+  }
+
+  &.is-loading {
+    overflow: hidden;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+button {
+  cursor: none;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+// ─── Noise Texture Overlay ────────────────────────────────────
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+// ─── Typography ───────────────────────────────────────────────
+.display-giant {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 16rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+
+.display-large {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 9rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.display-medium {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.body-large {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.label-caps {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+// ─── Utility ──────────────────────────────────────────────────
+.gold { color: var(--gold); }
+.cream { color: var(--cream); }
+.italic { font-style: italic; }
+
+.overflow-hidden { overflow: hidden; }
+
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+// ─── Selection ────────────────────────────────────────────────
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+// ─── Page Transition Wrapper ──────────────────────────────────
+.page-wrapper {
+  min-height: 100vh;
+}
+
+// ─── Section Spacing ──────────────────────────────────────────
+.section {
+  padding: clamp(60px, 8vw, 140px) clamp(20px, 5vw, 80px);
+  position: relative;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 80px);
+}
+
+// ─── Gold Divider ─────────────────────────────────────────────
+.gold-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  display: block;
+  margin: 24px 0;
+}
+
+// ─── Magnetic Button Base ─────────────────────────────────────
+.btn-magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: none;
+}
+
+.btn-primary {
+  @extend .btn-magnetic;
+  padding: 18px 48px;
+  border: 1px solid var(--cream);
+  color: var(--black);
+  background: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.4s var(--ease-out-expo);
+
+  .btn-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-expo);
+    z-index: 0;
+  }
+
+  span {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    color: var(--black);
+    .btn-fill { transform: scaleX(1); }
+  }
+}
+
+.btn-outline {
+  @extend .btn-magnetic;
+  padding: 18px 48px;
+  border: 1px solid rgba(240, 236, 228, 0.3);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: border-color 0.4s, background 0.4s;
+
+  .btn-fill {
+    position: absolute;
+    inset: 0;
+    background: rgba(240, 236, 228, 0.08);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-expo);
+    z-index: 0;
+  }
+
+  span {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    .btn-fill { transform: scaleX(1); }
+  }
+}
+
+// ─── Reveal Animations ────────────────────────────────────────
+.reveal-up {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+// ─── Horizontal Scroll Container ─────────────────────────────
+.h-scroll-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+// ─── Product Card Base ────────────────────────────────────────
+.product-card-img {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  &:hover img {
+    transform: scale(1.08);
+  }
+}

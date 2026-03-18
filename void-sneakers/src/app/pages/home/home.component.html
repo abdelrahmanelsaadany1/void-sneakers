@@ -1,0 +1,170 @@
+<!-- ─── HERO ──────────────────────────────────────────────────── -->
+<section class="hero" #heroSection>
+  <div class="hero__bg-text">VOID</div>
+
+  <div class="hero__content">
+    <div class="hero__meta">
+      <span class="label-caps" style="color: var(--gold)">SS — 2024</span>
+      <span class="hero__meta-sep"></span>
+      <span class="label-caps" style="color: rgba(240,236,228,0.4)">Luxury Footwear</span>
+    </div>
+
+    <h1 class="hero__title" #heroTitle>
+      <span class="hero-line split-line"><span class="hero__word italic">Where</span></span>
+      <span class="hero-line split-line"><span class="hero__word">Silence</span></span>
+      <span class="hero-line split-line">
+        <span class="hero__word">Meets&nbsp;</span>
+        <span class="hero__word italic" style="color:var(--gold)">Motion.</span>
+      </span>
+    </h1>
+
+    <div class="hero__cta">
+      <a routerLink="/products" class="btn-primary btn-magnetic">
+        <div class="btn-fill"></div>
+        <span>Explore Collection</span>
+      </a>
+      <a routerLink="/about" class="btn-outline btn-magnetic">
+        <div class="btn-fill"></div>
+        <span>Our Story</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__image-wrap">
+    <div class="hero__image" #heroImg>
+      <img
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=90"
+        alt="VOID-01 Sneaker"
+        referrerpolicy="no-referrer"
+      >
+      <div class="hero__image-overlay"></div>
+    </div>
+    <div class="hero__image-label">
+      <span class="label-caps">VOID — 01</span>
+      <span class="label-caps" style="color:var(--gold)">The Origin</span>
+    </div>
+  </div>
+
+  <div class="hero__scroll" #heroScroll>
+    <div class="hero__scroll-line"></div>
+    <span class="label-caps">Scroll</span>
+  </div>
+
+  <div class="hero__counter">
+    <span class="hero__counter-num">01</span>
+    <span class="hero__counter-sep">/</span>
+    <span class="hero__counter-total" style="color:var(--grey-text)">06</span>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ────────────────────────────────────────────────── -->
+<div class="marquee">
+  <div class="marquee__inner">
+    <span>VOID &nbsp;—&nbsp; LUXURY FOOTWEAR &nbsp;·&nbsp;</span>
+    <span>SS2024 COLLECTION &nbsp;·&nbsp;</span>
+    <span>CRAFTED IN SILENCE &nbsp;·&nbsp;</span>
+    <span>VOID &nbsp;—&nbsp; LUXURY FOOTWEAR &nbsp;·&nbsp;</span>
+    <span>SS2024 COLLECTION &nbsp;·&nbsp;</span>
+    <span>CRAFTED IN SILENCE &nbsp;·&nbsp;</span>
+    <span>VOID &nbsp;—&nbsp; LUXURY FOOTWEAR &nbsp;·&nbsp;</span>
+    <span>SS2024 COLLECTION &nbsp;·&nbsp;</span>
+    <span>CRAFTED IN SILENCE &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ─── FEATURED PRODUCTS ─────────────────────────────────────── -->
+<section class="featured section">
+  <div class="featured__header container">
+    <div class="section-reveal">
+      <p class="label-caps" style="color:var(--gold)">Featured</p>
+      <h2 class="display-large" style="margin-top:12px">
+        Selected<br><em>Pieces</em>
+      </h2>
+    </div>
+    <a routerLink="/products" class="featured__view-all section-reveal">
+      <span>View All</span>
+      <svg width="24" height="8" viewBox="0 0 24 8" fill="none">
+        <path d="M0 4H22M18 1L22 4L18 7" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="featured__grid container">
+    <article class="feat-card" *ngFor="let product of featuredProducts; let i = index"
+             [class.feat-card--large]="i === 0">
+      <a [routerLink]="['/products', product.id]" class="feat-card__link">
+        <div class="feat-card__img product-card-img">
+          <img [src]="product.colors[0].image" [alt]="product.name">
+          <div class="feat-card__overlay">
+            <span class="btn-outline" style="font-size:0.65rem; padding:14px 32px">
+              <div class="btn-fill"></div>
+              <span>View Details</span>
+            </span>
+          </div>
+        </div>
+        <div class="feat-card__info">
+          <div class="feat-card__meta">
+            <span class="label-caps" style="color:var(--grey-text)">{{ product.category }}</span>
+            <span class="feat-card__price">€{{ product.price }}</span>
+          </div>
+          <h3 class="feat-card__name">{{ product.name }}</h3>
+          <p class="feat-card__sub">{{ product.subtitle }}</p>
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ─── MANIFESTO ─────────────────────────────────────────────── -->
+<section class="manifesto section">
+  <div class="container">
+    <div class="manifesto__inner">
+      <p class="manifesto__label label-caps section-reveal">Philosophy</p>
+      <p class="manifesto__text">
+        <span class="manifesto-word" *ngFor="let word of manifestoWords">{{ word }}&nbsp;</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─────────────────────────────────────────────────── -->
+<section class="stats section">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat section-reveal">
+        <p class="stat-number" data-target="40">0</p>
+        <p class="stat-label label-caps">Hours per pair</p>
+      </div>
+      <div class="stat section-reveal">
+        <p class="stat-number" data-target="6">0</p>
+        <p class="stat-label label-caps">Silhouettes</p>
+      </div>
+      <div class="stat section-reveal">
+        <p class="stat-number" data-target="100">0</p>
+        <p class="stat-label label-caps">% Hand-crafted</p>
+      </div>
+      <div class="stat section-reveal">
+        <p class="stat-number" data-target="1">0</p>
+        <p class="stat-label label-caps">Atelier worldwide</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FULL BLEED CTA ────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-section__img">
+    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1600&q=85" alt="VOID Collection">
+    <div class="cta-section__overlay"></div>
+  </div>
+  <div class="cta-section__content">
+    <p class="label-caps section-reveal" style="color:var(--gold)">Now Available</p>
+    <h2 class="display-large section-reveal" style="margin-top:16px">
+      The New<br><em>Collection</em>
+    </h2>
+    <a routerLink="/products" class="btn-primary btn-magnetic section-reveal" style="margin-top:48px">
+      <div class="btn-fill"></div>
+      <span>Shop Now</span>
+    </a>
+  </div>
+</section>
